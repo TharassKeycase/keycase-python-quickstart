@@ -1,0 +1,633 @@
+{
+  "version": "1.0",
+  "exportedAt": "2026-01-07T11:42:28.338Z",
+  "project": {
+    "name": "DemoWeb",
+    "description": "demonstrating how keycase works",
+    "shortDescription": null
+  },
+  "keywords": [
+    {
+      "id": 12,
+      "projectId": 4,
+      "name": "ConfigBrowser",
+      "description": null,
+      "createdAt": "2026-01-01T16:39:07.494Z",
+      "updatedAt": "2026-01-01T16:39:07.494Z",
+      "createdById": 3,
+      "updatedById": 3,
+      "params": [
+        {
+          "id": 30,
+          "keywordId": 12,
+          "name": "url",
+          "description": null,
+          "mandatory": false,
+          "defaultValue": null,
+          "type": "TEXT",
+          "direction": "INPUT",
+          "order": 1
+        },
+        {
+          "id": 31,
+          "keywordId": 12,
+          "name": "browser",
+          "description": "only these are supported: chromium, firefox, webkit ",
+          "mandatory": false,
+          "defaultValue": "chromium",
+          "type": "TEXT",
+          "direction": "INPUT",
+          "order": 2
+        }
+      ],
+      "instances": [
+        {
+          "id": 12,
+          "name": "config-browser",
+          "keywordId": 12,
+          "description": "",
+          "createdAt": "2026-01-01T16:39:07.494Z",
+          "updatedAt": "2026-01-01T16:39:07.494Z",
+          "createdById": 3,
+          "updatedById": 3,
+          "params": [
+            {
+              "instanceId": 12,
+              "paramId": 30,
+              "paramData": "https://keycase-demo-web.vercel.app/"
+            },
+            {
+              "instanceId": 12,
+              "paramId": 31,
+              "paramData": "chromium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "projectId": 4,
+      "name": "Login",
+      "description": "Login to the application.Uses stored credentials if username/password not provided.",
+      "createdAt": "2026-01-01T16:39:07.494Z",
+      "updatedAt": "2026-01-01T16:39:07.494Z",
+      "createdById": 3,
+      "updatedById": 3,
+      "params": [
+        {
+          "id": 32,
+          "keywordId": 13,
+          "name": "username",
+          "description": null,
+          "mandatory": false,
+          "defaultValue": null,
+          "type": "TEXT",
+          "direction": "INPUT",
+          "order": 1
+        },
+        {
+          "id": 33,
+          "keywordId": 13,
+          "name": "password",
+          "description": null,
+          "mandatory": false,
+          "defaultValue": null,
+          "type": "TEXT",
+          "direction": "INPUT",
+          "order": 2
+        },
+        {
+          "id": 34,
+          "keywordId": 13,
+          "name": "persist",
+          "description": null,
+          "mandatory": false,
+          "defaultValue": "False",
+          "type": "BOOLEAN",
+          "direction": "INPUT",
+          "order": 3
+        },
+        {
+          "id": 35,
+          "keywordId": 13,
+          "name": "strategy",
+          "description": null,
+          "mandatory": false,
+          "defaultValue": "ui",
+          "type": "TEXT",
+          "direction": "INPUT",
+          "order": 4
+        }
+      ],
+      "instances": [
+        {
+          "id": 13,
+          "name": "login_dev",
+          "keywordId": 13,
+          "description": "",
+          "createdAt": "2026-01-01T16:39:07.494Z",
+          "updatedAt": "2026-01-01T16:39:07.494Z",
+          "createdById": 3,
+          "updatedById": 3,
+          "params": [
+            {
+              "instanceId": 13,
+              "paramId": 32,
+              "paramData": "dev_user"
+            },
+            {
+              "instanceId": 13,
+              "paramId": 33,
+              "paramData": "Welcome1"
+            },
+            {
+              "instanceId": 13,
+              "paramId": 34,
+              "paramData": "true"
+            },
+            {
+              "instanceId": 13,
+              "paramId": 35,
+              "paramData": "ui"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "projectId": 4,
+      "name": "LogOut",
+      "description": null,
+      "createdAt": "2026-01-01T16:39:07.494Z",
+      "updatedAt": "2026-01-01T16:39:07.494Z",
+      "createdById": 3,
+      "updatedById": 3,
+      "params": [],
+      "instances": [
+        {
+          "id": 14,
+          "name": "general_logout",
+          "keywordId": 14,
+          "description": "",
+          "createdAt": "2026-01-01T16:39:07.494Z",
+          "updatedAt": "2026-01-01T16:39:07.494Z",
+          "createdById": 3,
+          "updatedById": 3,
+          "params": []
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "projectId": 4,
+      "name": "DeleteCustomer",
+      "description": "Delete a customer in the CRM Demo App.",
+      "createdAt": "2026-01-01T16:39:07.494Z",
+      "updatedAt": "2026-01-01T16:39:07.494Z",
+      "createdById": 3,
+      "updatedById": 3,
+      "params": [
+        {
+          "id": 36,
+          "keywordId": 15,
+          "name": "id",
+          "description": null,
+          "mandatory": false,
+          "defaultValue": null,
+          "type": "TEXT",
+          "direction": "INPUT",
+          "order": 1
+        }
+      ],
+      "instances": [
+        {
+          "id": 15,
+          "name": "delete_customer_by_output_id",
+          "keywordId": 15,
+          "description": "",
+          "createdAt": "2026-01-01T16:39:07.494Z",
+          "updatedAt": "2026-01-01T16:39:07.494Z",
+          "createdById": 3,
+          "updatedById": 3,
+          "params": [
+            {
+              "instanceId": 15,
+              "paramId": 36,
+              "paramData": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "projectId": 4,
+      "name": "AddCustomer",
+      "description": "Add a customer to the CRM Demo App.",
+      "createdAt": "2026-01-01T16:39:07.494Z",
+      "updatedAt": "2026-01-06T08:59:43.804Z",
+      "createdById": 3,
+      "updatedById": 3,
+      "params": [
+        {
+          "id": 37,
+          "keywordId": 16,
+          "name": "name",
+          "description": null,
+          "mandatory": false,
+          "defaultValue": null,
+          "type": "TEXT",
+          "direction": "INPUT",
+          "order": 1
+        },
+        {
+          "id": 38,
+          "keywordId": 16,
+          "name": "email",
+          "description": null,
+          "mandatory": false,
+          "defaultValue": null,
+          "type": "TEXT",
+          "direction": "INPUT",
+          "order": 2
+        },
+        {
+          "id": 39,
+          "keywordId": 16,
+          "name": "address",
+          "description": null,
+          "mandatory": false,
+          "defaultValue": null,
+          "type": "TEXT",
+          "direction": "INPUT",
+          "order": 3
+        },
+        {
+          "id": 40,
+          "keywordId": 16,
+          "name": "city",
+          "description": null,
+          "mandatory": false,
+          "defaultValue": null,
+          "type": "TEXT",
+          "direction": "INPUT",
+          "order": 4
+        },
+        {
+          "id": 41,
+          "keywordId": 16,
+          "name": "country",
+          "description": null,
+          "mandatory": false,
+          "defaultValue": null,
+          "type": "TEXT",
+          "direction": "INPUT",
+          "order": 5
+        },
+        {
+          "id": 42,
+          "keywordId": 16,
+          "name": "phone",
+          "description": null,
+          "mandatory": false,
+          "defaultValue": null,
+          "type": "TEXT",
+          "direction": "INPUT",
+          "order": 6
+        },
+        {
+          "id": 43,
+          "keywordId": 16,
+          "name": "customer_id",
+          "description": "This id returned when customer has been added",
+          "mandatory": false,
+          "defaultValue": "",
+          "type": "TEXT",
+          "direction": "OUTPUT",
+          "order": 7
+        }
+      ],
+      "instances": [
+        {
+          "id": 17,
+          "name": "02_customer",
+          "keywordId": 16,
+          "description": "",
+          "createdAt": "2026-01-06T08:59:43.569Z",
+          "updatedAt": "2026-01-06T09:00:01.570Z",
+          "createdById": 3,
+          "updatedById": 3,
+          "params": [
+            {
+              "instanceId": 17,
+              "paramId": 37,
+              "paramData": "Karel"
+            },
+            {
+              "instanceId": 17,
+              "paramId": 38,
+              "paramData": "johan@dataautomtion.com"
+            },
+            {
+              "instanceId": 17,
+              "paramId": 39,
+              "paramData": "address1"
+            },
+            {
+              "instanceId": 17,
+              "paramId": 40,
+              "paramData": "New York"
+            },
+            {
+              "instanceId": 17,
+              "paramId": 41,
+              "paramData": "USA"
+            },
+            {
+              "instanceId": 17,
+              "paramId": 42,
+              "paramData": "123456789"
+            },
+            {
+              "instanceId": 17,
+              "paramId": 43,
+              "paramData": ""
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "name": "01_customer",
+          "keywordId": 16,
+          "description": "",
+          "createdAt": "2026-01-01T16:39:07.494Z",
+          "updatedAt": "2026-01-07T08:20:09.784Z",
+          "createdById": 3,
+          "updatedById": 3,
+          "params": [
+            {
+              "instanceId": 16,
+              "paramId": 43,
+              "paramData": ""
+            },
+            {
+              "instanceId": 16,
+              "paramId": 37,
+              "paramData": "Johan"
+            },
+            {
+              "instanceId": 16,
+              "paramId": 38,
+              "paramData": "johan@testing.com"
+            },
+            {
+              "instanceId": 16,
+              "paramId": 39,
+              "paramData": "address1"
+            },
+            {
+              "instanceId": 16,
+              "paramId": 40,
+              "paramData": "New York"
+            },
+            {
+              "instanceId": 16,
+              "paramId": 41,
+              "paramData": "USA"
+            },
+            {
+              "instanceId": 16,
+              "paramId": 42,
+              "paramData": "123456789"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fileTree": [
+    {
+      "id": 13,
+      "projectId": 4,
+      "name": "test-cases",
+      "parentId": null,
+      "description": null,
+      "type": "folder",
+      "createdAt": "2026-01-01T16:39:07.494Z",
+      "updatedAt": "2026-01-01T16:39:07.494Z",
+      "createdById": 3,
+      "updatedById": 3,
+      "flows": []
+    },
+    {
+      "id": 14,
+      "projectId": 4,
+      "name": "pre-condition",
+      "parentId": 13,
+      "description": null,
+      "type": "file",
+      "createdAt": "2026-01-01T16:39:07.494Z",
+      "updatedAt": "2026-01-01T16:39:07.494Z",
+      "createdById": 3,
+      "updatedById": 3,
+      "flows": [
+        {
+          "id": 9,
+          "fileId": 14,
+          "description": "This the pre-condition required to start up the browser and login ",
+          "createdById": 3,
+          "updatedById": 3,
+          "createdAt": "2026-01-01T16:39:07.494Z",
+          "updatedAt": "2026-01-07T08:19:05.748Z",
+          "steps": [
+            {
+              "id": 34,
+              "uuid": "d4aff776-c01e-45e5-8394-2c8ecd82a895",
+              "flowId": 9,
+              "description": null,
+              "type": "keyword",
+              "keywordInstanceId": 12,
+              "sequenceOrder": 0,
+              "flowInstanceId": null,
+              "keywordInstance": {
+                "id": 12,
+                "name": "config-browser",
+                "keywordId": 12,
+                "description": "",
+                "createdAt": "2026-01-01T16:39:07.494Z",
+                "updatedAt": "2026-01-01T16:39:07.494Z",
+                "createdById": 3,
+                "updatedById": 3
+              }
+            },
+            {
+              "id": 35,
+              "uuid": "c76350d9-3632-4484-9f6e-96938468347e",
+              "flowId": 9,
+              "description": null,
+              "type": "keyword",
+              "keywordInstanceId": 13,
+              "sequenceOrder": 1,
+              "flowInstanceId": null,
+              "keywordInstance": {
+                "id": 13,
+                "name": "login_dev",
+                "keywordId": 13,
+                "description": "",
+                "createdAt": "2026-01-01T16:39:07.494Z",
+                "updatedAt": "2026-01-01T16:39:07.494Z",
+                "createdById": 3,
+                "updatedById": 3
+              }
+            }
+          ],
+          "connections": []
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "projectId": 4,
+      "name": "customers",
+      "parentId": 13,
+      "description": null,
+      "type": "folder",
+      "createdAt": "2026-01-01T16:39:07.494Z",
+      "updatedAt": "2026-01-01T16:39:07.494Z",
+      "createdById": 3,
+      "updatedById": 3,
+      "flows": []
+    },
+    {
+      "id": 16,
+      "projectId": 4,
+      "name": "01_add_customer",
+      "parentId": 15,
+      "description": null,
+      "type": "file",
+      "createdAt": "2026-01-01T16:39:07.494Z",
+      "updatedAt": "2026-01-01T16:39:07.494Z",
+      "createdById": 3,
+      "updatedById": 3,
+      "flows": [
+        {
+          "id": 10,
+          "fileId": 16,
+          "description": "",
+          "createdById": 3,
+          "updatedById": 3,
+          "createdAt": "2026-01-01T16:39:07.494Z",
+          "updatedAt": "2026-01-01T16:39:07.494Z",
+          "steps": [
+            {
+              "id": 21,
+              "uuid": "882e3b6c-29ec-48d7-acc0-3da1e9030bc8",
+              "flowId": 10,
+              "description": null,
+              "type": "keyword",
+              "keywordInstanceId": 16,
+              "sequenceOrder": 0,
+              "flowInstanceId": null,
+              "keywordInstance": {
+                "id": 16,
+                "name": "01_customer",
+                "keywordId": 16,
+                "description": "",
+                "createdAt": "2026-01-01T16:39:07.494Z",
+                "updatedAt": "2026-01-07T08:20:09.784Z",
+                "createdById": 3,
+                "updatedById": 3
+              }
+            },
+            {
+              "id": 22,
+              "uuid": "fbe2fd03-b437-4a5e-87da-5c4a80b274e5",
+              "flowId": 10,
+              "description": null,
+              "type": "keyword",
+              "keywordInstanceId": 15,
+              "sequenceOrder": 1,
+              "flowInstanceId": null,
+              "keywordInstance": {
+                "id": 15,
+                "name": "delete_customer_by_output_id",
+                "keywordId": 15,
+                "description": "",
+                "createdAt": "2026-01-01T16:39:07.494Z",
+                "updatedAt": "2026-01-01T16:39:07.494Z",
+                "createdById": 3,
+                "updatedById": 3
+              }
+            }
+          ],
+          "connections": [
+            {
+              "id": 4,
+              "uuid": "aae2a25e-d821-4a78-b3dc-928bb37a315b",
+              "flowId": 10,
+              "fromStepId": 21,
+              "toStepId": 22,
+              "fromParamId": 43,
+              "toParamId": 36,
+              "fromParam": {
+                "id": 43,
+                "keywordId": 16,
+                "name": "customer_id",
+                "description": "This id returned when customer has been added",
+                "mandatory": false,
+                "defaultValue": "",
+                "type": "TEXT",
+                "direction": "OUTPUT",
+                "order": 7
+              },
+              "toParam": {
+                "id": 36,
+                "keywordId": 15,
+                "name": "id",
+                "description": null,
+                "mandatory": false,
+                "defaultValue": null,
+                "type": "TEXT",
+                "direction": "INPUT",
+                "order": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "executionPlans": [
+    {
+      "id": 3,
+      "projectId": 4,
+      "name": "Demo - Plan",
+      "description": "Demonstrate how the plan can look like",
+      "createdAt": "2026-01-01T16:39:07.494Z",
+      "updatedAt": "2026-01-01T16:39:07.494Z",
+      "createdById": 3,
+      "updatedById": 3,
+      "items": [
+        {
+          "id": 5,
+          "executionPlanId": 3,
+          "fileId": 14,
+          "sequenceOrder": 1,
+          "runMode": "abortOnFailure"
+        },
+        {
+          "id": 6,
+          "executionPlanId": 3,
+          "fileId": 16,
+          "sequenceOrder": 2,
+          "runMode": "default"
+        }
+      ]
+    }
+  ],
+  "environments": [],
+  "variableNames": [],
+  "agentAssignments": []
+}

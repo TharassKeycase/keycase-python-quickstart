@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "keywordInstances": [
+    {
+      "id": 14,
+      "name": "web_demo",
+      "keywordName": "ConfigBrowser",
+      "keywordId": 11,
+      "params": [
+        {
+          "id": 33,
+          "name": "url",
+          "direction": "INPUT",
+          "type": "TEXT",
+          "isMandatory": false,
+          "value": "https://keycase-demo-web.vercel.app/"
+        },
+        {
+          "id": 32,
+          "name": "browser",
+          "direction": "INPUT",
+          "type": "TEXT",
+          "isMandatory": false,
+          "value": "chromium"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "valid_user",
+      "keywordName": "Login",
+      "keywordId": 10,
+      "params": [
+        {
+          "id": 30,
+          "name": "username",
+          "direction": "INPUT",
+          "type": "TEXT",
+          "isMandatory": false,
+          "value": "admin"
+        },
+        {
+          "id": 31,
+          "name": "password",
+          "direction": "INPUT",
+          "type": "TEXT",
+          "isMandatory": false,
+          "value": "Welcome1"
+        },
+        {
+          "id": 34,
+          "name": "persist",
+          "direction": "INPUT",
+          "type": "TEXT",
+          "isMandatory": false,
+          "value": "true"
+        },
+        {
+          "id": 35,
+          "name": "strategy",
+          "direction": "INPUT",
+          "type": "TEXT",
+          "isMandatory": false,
+          "value": "ui"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "reset_web_db",
+      "keywordName": "ResetData",
+      "keywordId": 12,
+      "params": [
+        {
+          "id": 36,
+          "name": "param1",
+          "direction": "INPUT",
+          "type": "TEXT",
+          "isMandatory": false,
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": 19,
+      "flowId": 21,
+      "sequenceOrder": 1,
+      "runMode": "default",
+      "name": "pre-condition",
+      "description": "",
+      "steps": [
+        {
+          "id": 230,
+          "instanceId": 14,
+          "sequenceOrder": 0
+        },
+        {
+          "id": 231,
+          "instanceId": 13,
+          "sequenceOrder": 1
+        },
+        {
+          "id": 232,
+          "instanceId": 15,
+          "sequenceOrder": 2
+        }
+      ],
+      "connections": []
+    }
+  ]
+}
