@@ -128,7 +128,18 @@ class CustomerPage(BasePage):
 
     def get_total_customers_displayed(self) -> int:
         return len(self.page.query_selector_all(self.table_rows))
-    
+
+    def get_customer_ids(self) -> List[int]:
+        """Return the numeric customer ids currently displayed in the table (post-filter)."""
+        rows = self.page.locator(self.table_rows)
+        ids: List[int] = []
+        for i in range(rows.count()):
+            rid = rows.nth(i).get_attribute("id") or ""
+            m = re.search(r"customer-row-(\d+)", rid)
+            if m:
+                ids.append(int(m.group(1)))
+        return ids
+
     def get_customer_id_by_email(self, email: str) -> int:
         """
         Filters the table by unique email and returns the numeric customer id.

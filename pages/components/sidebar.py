@@ -5,8 +5,8 @@ from pages.base_page import BasePage
 class Sidebar(BasePage):
     """Reusable sidebar component."""
 
-    def __init__(self, page: Page) -> None:
-        super().__init__(page)
+    def __init__(self, page: Page, base_url: str) -> None:
+        super().__init__(page, base_url)
         self.toggle_btn: str = "#sidebar-toggle-btn"
         self.nav_dashboard: str = "#sidebar-nav-dashboard"
         self.nav_customers: str = "#sidebar-nav-customers"

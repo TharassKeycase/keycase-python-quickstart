@@ -13,6 +13,11 @@ from keycase_agent.decorators import BeforeRun, AfterRun
 from utils.test_storage import close_browser_session, clear_storage
 from utils.hot_reload import KeycaseReloader
 
+PLAN_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    'tests', 'test_data', 'Regression-report.json',
+)
+
 
 # Initial load of keywords
 load_keywords('keywords')
@@ -33,7 +38,8 @@ def run_test():
     """Run the test execution."""
     try:
         manager = ExecutionManager(mode='local')
-        execution_plan = json.load(open('test_data/Regression-report.json'))
+        with open(PLAN_PATH, encoding='utf-8') as f:
+            execution_plan = json.load(f)
         
         results = manager.execute_local(
             execution_plan,

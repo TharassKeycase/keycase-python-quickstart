@@ -65,34 +65,26 @@ keycase-python-quickstart/
 
 ## Setup
 
-### 1. Install Python 3.11 or 3.12
+### 1. Install Python 3.10 or newer
+
+Any Python 3.10 or newer works. If you already have one, skip this step.
 
 **macOS:**
 ```bash
-# Using Homebrew (install either version)
-brew install python@3.11
-# or
-brew install python@3.12
+brew install python@3.13
 ```
 
 **Windows:**
 ```powershell
-# Download from python.org or use winget (install either version)
-winget install Python.Python.3.11
-# or
-winget install Python.Python.3.12
+# Download from python.org or use winget
+winget install Python.Python.3.13
 ```
 
 **Linux (Ubuntu/Debian):**
 ```bash
 sudo apt update
-# Install either version
-sudo apt install python3.11 python3.11-venv
-# or
-sudo apt install python3.12 python3.12-venv
+sudo apt install python3 python3-venv
 ```
-
-> **Note:** Python 3.13+ is not supported yet due to package compatibility issues with `pydantic-core` and `greenlet`.
 
 ### 2. Clone and setup virtual environment
 
@@ -111,7 +103,7 @@ python3 --version
 python --version
 ```
 
-> Make sure it shows `Python 3.11.x` or `Python 3.12.x` before proceeding.
+> Make sure it shows `Python 3.10` or newer before proceeding.
 
 **macOS / Linux:**
 ```bash
@@ -240,6 +232,7 @@ The agent will:
 | Keyword | Parameters | Description |
 |---------|------------|-------------|
 | `AddCustomer` | `name`, `email`, `address`, `city`, `country`, `phone` | Create a new customer |
+| `SearchCustomer` | `query` | Search customers by name, email, city, or address |
 | `DeleteCustomer` | `id` | Delete customer by ID |
 | `VerifyCustomerErrorFields` | `field`, `expected_message` | Verify form validation errors |
 
@@ -322,49 +315,14 @@ playwright install
 
 ### Package Installation Errors
 
-**Python 3.13+ Not Supported**
+If `pip install` tries to compile a package from source (for example `Failed building wheel for greenlet`), your pip is probably too old to find the prebuilt packages. Upgrade it and retry:
 
-If you see errors like:
-```
-error: the configured Python interpreter version (3.14) is newer than PyO3's maximum supported version (3.13)
-ERROR: Failed building wheel for pydantic-core
-ERROR: Failed building wheel for greenlet
-```
-
-This means you're using Python 3.13 or newer, which is not yet supported by key dependencies (`pydantic-core`, `greenlet`). These packages use Rust/C extensions that haven't been updated.
-
-**Solution:** Install and use Python 3.11 or 3.12 instead:
-
-**macOS / Linux:**
 ```bash
-# Remove existing venv if created with wrong Python version
-rm -rf venv
-
-# Create new venv (ensure python3 points to 3.11 or 3.12)
-python3 -m venv venv
-source venv/bin/activate
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-**Windows:**
-```powershell
-# Remove existing venv
-Remove-Item -Recurse -Force venv
-
-# Create new venv (ensure python points to 3.11 or 3.12)
-python -m venv venv
-venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-
-**Check your Python version:**
-```bash
-# macOS / Linux
-python3 --version  # Should show 3.11.x or 3.12.x
-
-# Windows
-python --version   # Should show 3.11.x or 3.12.x
-```
+If you are on a Python release that came out in the last few weeks, a compiled dependency (such as `greenlet`, used by Playwright) may not have published packages for it yet. Use the previous Python version until it does.
 
 ### Keyword Not Found
 
@@ -378,7 +336,7 @@ python --version   # Should show 3.11.x or 3.12.x
 - `playwright` - Browser automation
 - `python-dotenv` - Environment configuration
 - `watchdog` - File system monitoring for hot reload
-- `pydantic` - Data validation
+- `pytest` / `pytest-html` - Keyword tests and HTML reports
 
 ## Links
 

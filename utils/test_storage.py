@@ -90,11 +90,23 @@ def get_browser_session() -> Optional[Dict[str, Any]]:
     }
 
 def close_browser_session() -> None:
-    """Close and cleanup browser session."""
+    """Close the browser and stop Playwright, then clear the session.
+
+    Playwright must be stopped as well as the browser: a still-running
+    sync Playwright instance blocks any new sync_playwright().start()
+    on the same thread.
+    """
     browser = get_value('browser_instance')
-    if browser:
-        browser.close()
-    clear_browser_session()
+    playwright = get_value('playwright_instance')
+    try:
+        if browser:
+            browser.close()
+    finally:
+        try:
+            if playwright:
+                playwright.stop()
+        finally:
+            clear_browser_session()
 
 def clear_browser_session() -> None:
     """Clear browser session from storage.""" 

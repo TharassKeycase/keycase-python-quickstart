@@ -29,7 +29,12 @@ def after_run():
 # Create manager in local mode
 manager = ExecutionManager(mode='local')
 
-execution_plan = json.load(open('test_data/Regression-report.json'))
+PLAN_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    'tests', 'test_data', 'Regression-report.json',
+)
+with open(PLAN_PATH, encoding='utf-8') as f:
+    execution_plan = json.load(f)
 
 # Execute plan (can be dict or JSON string)
 results = manager.execute_local(
