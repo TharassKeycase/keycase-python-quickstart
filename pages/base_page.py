@@ -4,6 +4,8 @@ from typing import Any, Optional
 
 from playwright.sync_api import Locator, Page, Response, expect
 
+from utils.test_storage import get_browser_config
+
 class BasePage:
     def __init__(self, page: Page, base_url: str) -> None:
         self.page: Page = page
@@ -41,9 +43,21 @@ class BasePage:
         element.click()
 
     def fill(self, selector: str, text: str, timeout: Optional[int] = None) -> None:
+        """Fill a field. In demo mode (Open Browser delay_ms > 0) the text is
+        typed one character at a time so it is visible on screen."""
         element: Locator = self.get_element(selector)
         element.wait_for(state="visible", timeout=timeout or self.timeout)
-        element.fill(text)
+        typing_delay = self._typing_delay_ms()
+        if typing_delay and text:
+            element.fill("")
+            element.press_sequentially(text, delay=typing_delay)
+        else:
+            element.fill(text)
+
+    @staticmethod
+    def _typing_delay_ms() -> int:
+        config = get_browser_config() or {}
+        return int(config.get("typing_delay_ms", 0) or 0)
 
     def get_text(self, selector: str, timeout: Optional[int] = None) -> str:
         element: Locator = self.get_element(selector)

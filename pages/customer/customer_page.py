@@ -1,10 +1,10 @@
 from __future__ import annotations
 
 from typing import Optional
-from playwright.sync_api import Page
+from playwright.sync_api import Page, expect
 
 from pages.base_page import BasePage
-from utils.helpers import safe_int, clear_and_type
+from utils.helpers import safe_int
 import re
 from typing import Dict, List
 
@@ -97,7 +97,18 @@ class CustomerPage(BasePage):
         self.click(self.btn_add_customer)
 
     def search(self, text: str) -> None:
-        self.fill(self.input_search, text)
+        """Clear any previous search, then search for `text`.
+
+        The search box keeps its value while the browser stays on the page,
+        so it is emptied and checked first, and the final value is checked
+        to be exactly `text`.
+        """
+        box = self.page.locator(self.input_search)
+        self.fill(self.input_search, "")
+        expect(box).to_have_value("")
+        if text:
+            self.fill(self.input_search, text)
+        expect(box).to_have_value(text)
 
     def sort_by(self, option_text: str) -> None:
         self.select_option_by_text(self.select_sort_by, option_text)
@@ -109,10 +120,18 @@ class CustomerPage(BasePage):
         self.click(self.row_edit_btn.format(customer_id))
 
     def delete_customer(self, customer_id: int) -> None:
-        #check if the customer is visible
+        """Delete a customer and wait until it is really gone.
+
+        The app deletes immediately (no confirmation). Waiting for the row to
+        disappear matters: leaving the page right after the click can cancel
+        the delete request.
+        """
+        row = self.page.locator(f"#customer-row-{customer_id}")
         self.page.locator(self.row_delete_btn.format(customer_id)).wait_for(state="visible", timeout=5000)
         self.click(self.row_delete_btn.format(customer_id))
-  
+        row.wait_for(state="detached", timeout=self.timeout)
+        self.wait_for_page_load()
+
 
     # ---------------------------
     # Table reads
@@ -146,7 +165,7 @@ class CustomerPage(BasePage):
         Works regardless of pagination.
         """
         # Use the search box to narrow to the single row
-        clear_and_type(self.page, self.input_search, email)
+        self.search(email)
 
         # Find the first row containing that email
         row = self.page.locator("tbody tr[id^='customer-row-']").filter(has_text=email).first

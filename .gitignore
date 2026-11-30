@@ -97,3 +97,6 @@ Thumbs.db
 # Project specific
 reports/
 *.log
+
+# Attachments saved by local runs (failure screenshots)
+keycase-results/

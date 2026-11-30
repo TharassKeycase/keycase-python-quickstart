@@ -21,38 +21,38 @@ from keywords.customers import (
 
 
 class TestConfigBrowserKeyword:
-    """Tests for the ConfigBrowser keyword."""
+    """Tests for the Open Browser keyword."""
 
     @pytest.mark.smoke
     def test_config_browser_with_valid_url(self, base_url: str) -> None:
-        """ConfigBrowser should accept a valid URL."""
+        """Open Browser should accept a valid URL."""
         config_browser(url=base_url, browser="chromium")
 
     @pytest.mark.regression
     def test_config_browser_with_invalid_url(self) -> None:
-        """ConfigBrowser should reject invalid URLs."""
+        """Open Browser should reject invalid URLs."""
         with pytest.raises(ValueError, match="Invalid URL"):
             config_browser(url="not-a-valid-url", browser="chromium")
 
     @pytest.mark.regression
     def test_config_browser_with_invalid_browser(self, base_url: str) -> None:
-        """ConfigBrowser should reject invalid browser types."""
+        """Open Browser should reject invalid browser types."""
         with pytest.raises(ValueError, match="Invalid browser type"):
             config_browser(url=base_url, browser="invalid_browser")
 
     @pytest.mark.regression
     @pytest.mark.parametrize("browser", ["chromium", "firefox", "webkit"])
     def test_config_browser_supported_browsers(self, base_url: str, browser: str) -> None:
-        """ConfigBrowser should accept all supported browser types."""
+        """Open Browser should accept all supported browser types."""
         config_browser(url=base_url, browser=browser)
 
 
 class TestLoginKeyword:
-    """Tests for the Login keyword."""
+    """Tests for the Log In keyword."""
 
     @pytest.mark.smoke
     def test_login_with_valid_credentials(self, base_url: str, test_credentials: dict) -> None:
-        """Login should succeed with valid credentials."""
+        """Log In should succeed with valid credentials."""
         config_browser(url=base_url)
         login(
             username=test_credentials["username"],
@@ -62,14 +62,14 @@ class TestLoginKeyword:
 
     @pytest.mark.regression
     def test_login_with_invalid_credentials(self, base_url: str) -> None:
-        """Login should fail with invalid credentials."""
+        """Log In should fail with invalid credentials."""
         config_browser(url=base_url)
         with pytest.raises(AssertionError):
             login(username="invalid_user", password="invalid_password", strategy="ui")
 
     @pytest.mark.regression
     def test_login_with_invalid_strategy(self, base_url: str, test_credentials: dict) -> None:
-        """Login should reject invalid strategy."""
+        """Log In should reject invalid strategy."""
         config_browser(url=base_url)
         with pytest.raises(ValueError, match="Invalid strategy"):
             login(
@@ -80,11 +80,11 @@ class TestLoginKeyword:
 
 
 class TestLogOutKeyword:
-    """Tests for the LogOut keyword."""
+    """Tests for the Log Out keyword."""
 
     @pytest.mark.smoke
     def test_logout_after_login(self, base_url: str, test_credentials: dict) -> None:
-        """LogOut should successfully log out after login."""
+        """Log Out should successfully log out after login."""
         config_browser(url=base_url)
         login(
             username=test_credentials["username"],
@@ -94,11 +94,11 @@ class TestLogOutKeyword:
 
 
 class TestResetDataKeyword:
-    """Tests for the ResetData keyword."""
+    """Tests for the Reset Test Data keyword."""
 
     @pytest.mark.regression
     def test_reset_data(self, base_url: str, test_credentials: dict) -> None:
-        """ResetData should reset application data."""
+        """Reset Test Data should reset application data."""
         config_browser(url=base_url)
         login(
             username=test_credentials["username"],
@@ -108,11 +108,11 @@ class TestResetDataKeyword:
 
 
 class TestCustomerKeywords:
-    """Tests for Customer keywords (AddCustomer, DeleteCustomer)."""
+    """Tests for Customer keywords (Add Customer, Delete Customer)."""
 
     @pytest.mark.smoke
     def test_add_customer(self, base_url: str, test_credentials: dict) -> None:
-        """AddCustomer should create a new customer."""
+        """Add Customer should create a new customer."""
         config_browser(url=base_url)
         login(
             username=test_credentials["username"],
@@ -133,7 +133,7 @@ class TestCustomerKeywords:
 
     @pytest.mark.regression
     def test_add_and_delete_customer(self, base_url: str, test_credentials: dict) -> None:
-        """AddCustomer and DeleteCustomer should work together."""
+        """Add Customer and Delete Customer should work together."""
         config_browser(url=base_url)
         login(
             username=test_credentials["username"],
@@ -158,7 +158,7 @@ class TestCustomerKeywords:
 
     @pytest.mark.regression
     def test_delete_customer_requires_id(self, base_url: str, test_credentials: dict) -> None:
-        """DeleteCustomer should require a customer ID."""
+        """Delete Customer should require a customer ID."""
         config_browser(url=base_url)
         login(
             username=test_credentials["username"],
@@ -176,12 +176,12 @@ class TestKeywordWorkflow:
     def test_full_workflow(self, base_url: str, test_credentials: dict) -> None:
         """
         Test a complete workflow:
-        ConfigBrowser -> Login -> AddCustomer -> DeleteCustomer -> LogOut
+        Open Browser -> Log In -> Add Customer -> Delete Customer -> Log Out
         """
         # Setup browser
         config_browser(url=base_url, browser="chromium")
 
-        # Login
+        # Log In
         login(
             username=test_credentials["username"],
             password=test_credentials["password"]
@@ -205,7 +205,7 @@ class TestKeywordWorkflow:
 
     @pytest.mark.regression
     def test_get_current_page_returns_page(self, base_url: str, test_credentials: dict) -> None:
-        """GetCurrentPage should return the active page instance."""
+        """Get Current Page should return the active page instance."""
         config_browser(url=base_url)
         login(
             username=test_credentials["username"],

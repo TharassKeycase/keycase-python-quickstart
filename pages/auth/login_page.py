@@ -18,6 +18,9 @@ class LoginPage(BasePage):
         self.password_input: str = "#password"
         self.login_button: str = "button[type='submit']"        
         self.error_alert: str = "#login-error-alert"
+        # Field rules checked in the browser (required, min length) show here
+        self.username_error: str = "#username-helper-text"
+        self.password_error: str = "#password-helper-text"
         self.error_message: str = "#login-error-alert .MuiAlert-message"
         self.success_message: str = "#login-success-alert .MuiAlert-message"
         self.welcome_text: str = "text=Sign in to your account to continue"
@@ -71,6 +74,45 @@ class LoginPage(BasePage):
         self.verify_element_visible(self.password_input)
         self.verify_element_visible(self.login_button)
         self.verify_element_visible(self.welcome_text)
+
+    def get_rejection_message(self, timeout: int = 10_000) -> str:
+        """Wait for the login to be rejected and return the message shown.
+
+        A login can be rejected two ways: the server refuses the credentials
+        (error alert), or a field rule stops the form from being sent (message
+        under the username/password field). Returns "" if neither appears.
+        """
+        any_error = (
+            self.page.locator(self.error_alert)
+            .or_(self.page.locator(self.username_error))
+            .or_(self.page.locator(self.password_error))
+        )
+        try:
+            any_error.first.wait_for(state="visible", timeout=timeout)
+        except Exception:
+            return ""
+        messages = [
+            self.page.locator(s).inner_text().strip()
+            for s in (self.error_alert, self.username_error, self.password_error)
+            if self.page.locator(s).is_visible()
+        ]
+        return " | ".join(m for m in messages if m)
+
+    def get_logged_in_username(self) -> Optional[str]:
+        """Username of the active session, or None when nobody is logged in.
+
+        Reads the app's NextAuth session endpoint through the browser context,
+        so it sees the same cookies as the page. Returns None if the session
+        can't be read.
+        """
+        try:
+            response = self.page.request.get(self.build_url("api/auth/session"))
+            if not response.ok:
+                return None
+            username = (response.json() or {}).get("username")
+            return str(username) if username else None
+        except Exception:
+            return None
 
     def clear_login_form(self) -> None:
         self.fill(self.username_input, "")

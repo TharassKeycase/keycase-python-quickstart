@@ -1,0 +1,166 @@
+﻿TC ID,Test case name,Type,Goal (why it matters),Steps (keyword · instance),Test data,Expected result
+TC-01,Admin can log in,Smoke,"The basics: a working test in two steps, no code.","1. Open Browser · demo site
+2. Log In · admin user","Open Browser: url {{baseUrl}}
+Log In: username {{adminUser}}, password {{adminPassword}}","Dashboard opens with ""Welcome back""; the session belongs to the admin user."
+TC-02,Wrong password is rejected,Negative,Security checks are as easy to build as happy paths.,"1. Open Browser · demo site
+2. Verify Login Fails · wrong password","Open Browser: url {{baseUrl}}
+Verify Login Fails: username {{adminUser}}, password wrong-password, expected_message Invalid credentials","Error ""Invalid credentials. Please check your username and password."" is shown; nobody is logged in."
+TC-03,Password shorter than 6 characters is blocked,Validation,Field rules are checked before anything is sent to the server.,"1. Open Browser · demo site
+2. Verify Login Fails · password too short","Open Browser: url {{baseUrl}}
+Verify Login Fails: username {{adminUser}}, password abc, expected_message at least 6 characters","Message ""Password must be at least 6 characters"" under the password field; nobody is logged in."
+TC-04,User can log out,Smoke,Steps are reusable building blocks across test cases.,"1. Open Browser · demo site
+2. Log In · admin user
+3. Log Out · current user","Open Browser: url {{baseUrl}}
+Log In: username {{adminUser}}, password {{adminPassword}}",The login page is shown again.
+TC-05,Add a new customer with generated data,Happy path,"Fresh, realistic test data on every run; no clashes with earlier runs.","1. Open Browser · demo site
+2. Log In · admin user
+3. Add Customer · random customer","Open Browser: url {{baseUrl}}
+Log In: username {{adminUser}}, password {{adminPassword}}
+Add Customer: name {{$randomName}}, email {{$randomEmail}}, address {{$randomAddress}}, city {{$randomCity}}, country {{$randomCountry}}, phone {{$randomPhone}}","Customer is created. Outputs: customer_id, name and email (the generated values are shown in the log)."
+TC-06,Find the new customer by email,Data chaining,The output of one step feeds the next: no copy-pasting of ids or emails.,"1. Open Browser · demo site
+2. Log In · admin user
+3. Add Customer · random customer
+4. Search Customers · new customer by email
+5. Delete Customer · new customer","Open Browser: url {{baseUrl}}
+Log In: username {{adminUser}}, password {{adminPassword}}
+Add Customer: name {{$randomName}}, email {{$randomEmail}}, address {{$randomAddress}}, city {{$randomCity}}, country {{$randomCountry}}, phone {{$randomPhone}}
+Search Customers: query ← email (Add Customer), verify exactlyOne
+Delete Customer: id ← customer_id (Add Customer)",Exactly 1 match: the new customer. Cleanup step deletes it.
+TC-07,Search for an unknown customer finds nothing,Negative,Checks on results are built into the keyword (verify).,"1. Open Browser · demo site
+2. Log In · admin user
+3. Search Customers · unknown customer","Open Browser: url {{baseUrl}}
+Log In: username {{adminUser}}, password {{adminPassword}}
+Search Customers: query zzz-no-such-customer, verify zero",0 matches.
+TC-08,Delete a customer,Happy path,"Tests clean up after themselves, so the environment stays usable.","1. Open Browser · demo site
+2. Log In · admin user
+3. Add Customer · random customer
+4. Delete Customer · new customer
+5. Search Customers · deleted customer is gone","Open Browser: url {{baseUrl}}
+Log In: username {{adminUser}}, password {{adminPassword}}
+Add Customer: name {{$randomName}}, email {{$randomEmail}}, address {{$randomAddress}}, city {{$randomCity}}, country {{$randomCountry}}, phone {{$randomPhone}}
+Delete Customer: id ← customer_id (Add Customer)
+Search Customers: query ← email (Add Customer), verify zero",The customer is removed; searching for its email returns 0 matches.
+TC-09,Customer name is required,Validation,"One keyword covers many validation rules, just by changing the data.","1. Open Browser · demo site
+2. Log In · admin user
+3. Verify Customer Field Error · name required","Open Browser: url {{baseUrl}}
+Log In: username {{adminUser}}, password {{adminPassword}}
+Verify Customer Field Error: field name, value (empty), expected_message This field is required","Message ""This field is required"" under Name; the customer is not saved."
+TC-10,Customer email is required,Validation,"Same keyword, different data: a new test without new code.","1. Open Browser · demo site
+2. Log In · admin user
+3. Verify Customer Field Error · email required","Open Browser: url {{baseUrl}}
+Log In: username {{adminUser}}, password {{adminPassword}}
+Verify Customer Field Error: field email, value (empty), expected_message Email is required","Message ""Email is required"" under Email; the customer is not saved."
+TC-11,Customer email must be valid,Validation,Format rules are tested by typing a wrong value.,"1. Open Browser · demo site
+2. Log In · admin user
+3. Verify Customer Field Error · invalid email format","Open Browser: url {{baseUrl}}
+Log In: username {{adminUser}}, password {{adminPassword}}
+Verify Customer Field Error: field email, value not-an-email, expected_message Invalid email address","Message ""Invalid email address"" under Email; the customer is not saved."
+TC-12,Customer city is required,Validation,Shows how quickly the validation suite grows.,"1. Open Browser · demo site
+2. Log In · admin user
+3. Verify Customer Field Error · city required","Open Browser: url {{baseUrl}}
+Log In: username {{adminUser}}, password {{adminPassword}}
+Verify Customer Field Error: field city, value (empty), expected_message This field is required","Message ""This field is required"" under City; the customer is not saved."
+TC-13,Dashboard counts a new customer,Business rule,"Managers see the KPI they care about move, and move back after cleanup.","1. Open Browser · demo site
+2. Log In · admin user
+3. Verify Dashboard Counts · baseline
+4. Add Customer · random customer
+5. Verify Dashboard Counts · one more customer
+6. Delete Customer · new customer
+7. Verify Dashboard Counts · back to baseline","Open Browser: url {{baseUrl}}
+Log In: username {{adminUser}}, password {{adminPassword}}
+Verify Dashboard Counts (baseline): all values empty
+Add Customer: name {{$randomName}}, email {{$randomEmail}}, address {{$randomAddress}}, city {{$randomCity}}, country {{$randomCountry}}, phone {{$randomPhone}}
+Verify Dashboard Counts (one more customer): customers +1, orders +0
+Delete Customer: id ← customer_id (Add Customer)
+Verify Dashboard Counts (back to baseline): customers -1","Customers tile goes up by 1 after adding, orders stay the same, and customers go back down by 1 after deleting."
+TC-14,Create an order for a new customer,Data chaining,A realistic chain: the new customer's id is used to place an order.,"1. Open Browser · demo site
+2. Log In · admin user
+3. Add Customer · random customer
+4. Add Order · two training platforms
+5. Delete Order · new order
+6. Delete Customer · new customer","Open Browser: url {{baseUrl}}
+Log In: username {{adminUser}}, password {{adminPassword}}
+Add Customer: name {{$randomName}}, email {{$randomEmail}}, address {{$randomAddress}}, city {{$randomCity}}, country {{$randomCountry}}, phone {{$randomPhone}}
+Add Order: customer_id ← customer_id (Add Customer), product_name Training Platform, quantity 2
+Delete Order: order_id ← order_id (Add Order)
+Delete Customer: id ← customer_id (Add Customer)","Order is created for the new customer. Outputs: order_id and total. Cleanup deletes the order, then the customer."
+TC-15,Order total is price × quantity,Business rule,A calculation the business relies on is checked on every run.,"1. Open Browser · demo site
+2. Log In · admin user
+3. Add Customer · random customer
+4. Add Order · two training platforms
+5. Verify Order · total is price times quantity
+6. Delete Order · new order
+7. Delete Customer · new customer","Open Browser: url {{baseUrl}}
+Log In: username {{adminUser}}, password {{adminPassword}}
+Add Customer: name {{$randomName}}, email {{$randomEmail}}, address {{$randomAddress}}, city {{$randomCity}}, country {{$randomCountry}}, phone {{$randomPhone}}
+Add Order: customer_id ← customer_id (Add Customer), product_name Training Platform, quantity 2
+Verify Order: order_id ← order_id (Add Order), expected_customer_id ← customer_id (Add Customer), expected_total 399.98
+Delete Order: order_id ← order_id (Add Order)
+Delete Customer: id ← customer_id (Add Customer)",The order belongs to the new customer and its total is 399.98 (2 × 199.99).
+TC-16,Find an order by order number,Data chaining,Ids created during the run are searched for without typing them in.,"1. Open Browser · demo site
+2. Log In · admin user
+3. Add Customer · random customer
+4. Add Order · two training platforms
+5. Search Orders · new order by number
+6. Delete Order · new order
+7. Delete Customer · new customer","Open Browser: url {{baseUrl}}
+Log In: username {{adminUser}}, password {{adminPassword}}
+Add Customer: name {{$randomName}}, email {{$randomEmail}}, address {{$randomAddress}}, city {{$randomCity}}, country {{$randomCountry}}, phone {{$randomPhone}}
+Add Order: customer_id ← customer_id (Add Customer), product_name Training Platform, quantity 2
+Search Orders: query ← order_id (Add Order), verify atLeastOne
+Delete Order: order_id ← order_id (Add Order)
+Delete Customer: id ← customer_id (Add Customer)","The new order is in the results. (atLeastOne, because a number can also match customer names or emails.)"
+TC-17,Delete an order,Happy path,"Order cleanup is verified, not assumed.","1. Open Browser · demo site
+2. Log In · admin user
+3. Add Customer · random customer
+4. Add Order · two training platforms
+5. Delete Order · new order
+6. Search Orders · deleted order is gone
+7. Delete Customer · new customer","Open Browser: url {{baseUrl}}
+Log In: username {{adminUser}}, password {{adminPassword}}
+Add Customer: name {{$randomName}}, email {{$randomEmail}}, address {{$randomAddress}}, city {{$randomCity}}, country {{$randomCountry}}, phone {{$randomPhone}}
+Add Order: customer_id ← customer_id (Add Customer), product_name Training Platform, quantity 2
+Delete Order: order_id ← order_id (Add Order)
+Search Orders: query ← order_id (Add Order), verify zero
+Delete Customer: id ← customer_id (Add Customer)",The order is removed; searching for its number returns 0 matches.
+TC-18,New customer places an order (end-to-end),End-to-end,The whole business flow in one readable plan: the closing demo.,"1. Open Browser · demo site slow
+2. Log In · admin user
+3. Verify Dashboard Counts · baseline
+4. Add Customer · random customer
+5. Search Customers · new customer by email
+6. Add Order · two training platforms
+7. Verify Order · total is price times quantity
+8. Verify Dashboard Counts · one more customer and order
+9. Delete Order · new order
+10. Delete Customer · new customer
+11. Verify Dashboard Counts · back to baseline
+12. Log Out · current user","Open Browser (demo site slow): url {{baseUrl}}, delay_ms 500
+Log In: username {{adminUser}}, password {{adminPassword}}
+Verify Dashboard Counts (baseline): all values empty
+Add Customer: name {{$randomName}}, email {{$randomEmail}}, address {{$randomAddress}}, city {{$randomCity}}, country {{$randomCountry}}, phone {{$randomPhone}}
+Search Customers: query ← email (Add Customer), verify exactlyOne
+Add Order: customer_id ← customer_id (Add Customer), product_name Training Platform, quantity 2
+Verify Order: order_id ← order_id (Add Order), expected_customer_id ← customer_id (Add Customer), expected_total 399.98
+Verify Dashboard Counts (one more customer and order): customers +1, orders +1
+Delete Order: order_id ← order_id (Add Order)
+Delete Customer: id ← customer_id (Add Customer)
+Verify Dashboard Counts (back to baseline): customers -1, orders -1","All steps pass at demo speed. Counts go up by one customer and one order, and return to the baseline after cleanup."
+TC-19,Reset to a clean demo database,Setup,"Test runs can start from a known state, so results are repeatable.","1. Open Browser · demo site
+2. Log In · admin user
+3. Reset Test Data · full reset
+4. Verify Dashboard Counts · seed data","Open Browser: url {{baseUrl}}
+Log In: username {{adminUser}}, password {{adminPassword}}
+Reset Test Data: no parameters
+Verify Dashboard Counts (seed data): products 20",The database is reset to its seed data. Warning: this resets the shared demo for everyone using it.
+TC-20,Deliberate failure: wrong order total (optional),Failure demo,"Shows what a failure looks like: the failed step, a clear message and the report.","1. Open Browser · demo site
+2. Log In · admin user
+3. Add Customer · random customer
+4. Add Order · two training platforms
+5. Verify Order · wrong total on purpose
+6. Delete Order · new order
+7. Delete Customer · new customer","Open Browser: url {{baseUrl}}
+Log In: username {{adminUser}}, password {{adminPassword}}
+Add Customer: name {{$randomName}}, email {{$randomEmail}}, address {{$randomAddress}}, city {{$randomCity}}, country {{$randomCountry}}, phone {{$randomPhone}}
+Add Order: customer_id ← customer_id (Add Customer), product_name Training Platform, quantity 2
+Verify Order: order_id ← order_id (Add Order), expected_total 1.00
+Delete Order / Delete Customer: as in TC-14","The test FAILS at Verify Order with ""Order #… mismatch: total 399.98 (expected 1.0)"". Note: cleanup steps after a failure do not run, so delete the order and customer afterwards."

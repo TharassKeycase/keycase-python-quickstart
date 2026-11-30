@@ -10,7 +10,7 @@
     {
       "id": 12,
       "projectId": 4,
-      "name": "ConfigBrowser",
+      "name": "Open Browser",
       "description": null,
       "createdAt": "2026-01-01T16:39:07.494Z",
       "updatedAt": "2026-01-01T16:39:07.494Z",
@@ -68,7 +68,7 @@
     {
       "id": 13,
       "projectId": 4,
-      "name": "Login",
+      "name": "Log In",
       "description": "Login to the application.Uses stored credentials if username/password not provided.",
       "createdAt": "2026-01-01T16:39:07.494Z",
       "updatedAt": "2026-01-01T16:39:07.494Z",
@@ -158,7 +158,7 @@
     {
       "id": 14,
       "projectId": 4,
-      "name": "LogOut",
+      "name": "Log Out",
       "description": null,
       "createdAt": "2026-01-01T16:39:07.494Z",
       "updatedAt": "2026-01-01T16:39:07.494Z",
@@ -182,7 +182,7 @@
     {
       "id": 15,
       "projectId": 4,
-      "name": "DeleteCustomer",
+      "name": "Delete Customer",
       "description": "Delete a customer in the CRM Demo App.",
       "createdAt": "2026-01-01T16:39:07.494Z",
       "updatedAt": "2026-01-01T16:39:07.494Z",
@@ -224,7 +224,7 @@
     {
       "id": 16,
       "projectId": 4,
-      "name": "AddCustomer",
+      "name": "Add Customer",
       "description": "Add a customer to the CRM Demo App.",
       "createdAt": "2026-01-01T16:39:07.494Z",
       "updatedAt": "2026-01-06T08:59:43.804Z",

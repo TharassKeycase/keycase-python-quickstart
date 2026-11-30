@@ -18,9 +18,12 @@ def safe_float(value, default=0.0):
         return default
     
 def clear_and_type(page: Page, selector: str, text: str) -> None:
+    """Replace a field's value with `text`.
+
+    Uses fill() rather than Control+A + Delete: Control+A does not select
+    all text on every platform, which left the old value behind.
+    """
     el = page.locator(selector)
-    el.click()
-    el.press("Control+A")
-    el.press("Delete")
-    el.type(text)
+    el.fill("")
+    el.fill(text)
    

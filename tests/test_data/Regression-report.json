@@ -4,7 +4,7 @@
     {
       "id": 14,
       "name": "web_demo",
-      "keywordName": "ConfigBrowser",
+      "keywordName": "Open Browser",
       "keywordId": 11,
       "params": [
         {
@@ -28,7 +28,7 @@
     {
       "id": 13,
       "name": "valid_user",
-      "keywordName": "Login",
+      "keywordName": "Log In",
       "keywordId": 10,
       "params": [
         {
@@ -68,7 +68,7 @@
     {
       "id": 15,
       "name": "reset_web_db",
-      "keywordName": "ResetData",
+      "keywordName": "Reset Test Data",
       "keywordId": 12,
       "params": [
         {

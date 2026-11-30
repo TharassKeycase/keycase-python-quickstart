@@ -8,6 +8,13 @@ from keycase_agent import KeycaseAgent, load_config, load_keywords
 from keycase_agent import BeforeRun, AfterRun
 from dotenv import load_dotenv
 from utils.test_storage import close_browser_session, clear_storage
+from utils.failure_screenshot import install_failure_screenshots
+from utils.dynamic_values import install_generated_values
+
+# Attach a screenshot to the step when a keyword fails
+install_failure_screenshots()
+# Generate {{$randomEmail}}, {{$randomName}}, ... before each keyword runs
+install_generated_values()
 
 
 @BeforeRun
