@@ -44,6 +44,25 @@ def ensure_browser_session():
     
     return page
 
+def open_login_page(page, base_url: str) -> LoginPage:
+    """
+    Open the login page and make sure the login form shows.
+
+    If the app redirects away from it, the browser is still logged in although
+    the session could not be read (see LoginPage.get_logged_in_username): log
+    out first, instead of failing on a login form that never appears.
+    """
+    login_page = LoginPage(page, base_url)
+    navbar_page = NavBarPage(page, base_url)
+    login_page.navigate_to(login_page.build_url(login_page.path))
+    login_page.wait_for_login_form_or_app(navbar_page.navbar_logout_btn)
+    if navbar_page.is_logged_in():
+        print("The app is still logged in (its session could not be read); logging out first")
+        navbar_page.logout()
+        login_page.navigate_to(login_page.build_url(login_page.path))
+    login_page.verify_login_page_loaded()
+    return login_page
+
 MAX_DELAY_MS = 5000
 MAX_TYPING_DELAY_MS = 100
 
@@ -130,8 +149,7 @@ def login(username: str = None, password: str = None, persist: bool = False, str
             navbar_page.navigate()  # any app page shows the navbar
             navbar_page.logout()
 
-        login_page.navigate()  # Navigate to login page first
-        login_page.verify_login_page_loaded()
+        login_page = open_login_page(page, base_url)
         login_page.login(username, password)
         dashboard_page.verify_loaded()
 
@@ -171,8 +189,7 @@ def verify_login_fails(username: str, password: str, expected_message: str = "")
         navbar_page.logout()
 
     # Load the login page fresh, so no message from an earlier attempt is left
-    login_page.navigate_to(login_page.build_url(login_page.path))
-    login_page.verify_login_page_loaded()
+    login_page = open_login_page(page, base_url)
     login_page.login(username, password)
 
     message = login_page.get_rejection_message()
