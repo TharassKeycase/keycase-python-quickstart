@@ -29,7 +29,11 @@ def ensure_browser_session():
     browser_type = getattr(p, config['browser_type'])
     browser = browser_type.launch(
         headless=config['headless'],
-        slow_mo=config['slow_mo']
+        slow_mo=config['slow_mo'],
+        # Containers often have a tiny /dev/shm (cloud platforms do not let you raise
+        # it like `docker run --shm-size`); Chromium then crashes on larger pages.
+        # This makes it use /tmp instead. Harmless elsewhere; Chromium only.
+        args=["--disable-dev-shm-usage"] if config['browser_type'] == "chromium" else None,
     )
     
     context = browser.new_context(

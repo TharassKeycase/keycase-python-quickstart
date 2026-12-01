@@ -280,6 +280,61 @@ The local web app must hand agents the local websocket address
 (`WS_URL=ws://localhost:3001` in its `.env`). Live view in Keycase needs SDK
 0.2.0b4 or newer.
 
+## Running in the Cloud (Demo Agent)
+
+The same image runs as an always-on agent in the cloud, for example for demos. The
+agent only connects out to Keycase, so it needs **no public URL or open port**:
+*Watch live* in Keycase streams the browser through Keycase itself.
+
+The steps below use [Railway](https://railway.app); any platform that runs a
+Dockerfile works the same way (Fly.io, a VM, AWS ECS).
+
+**1. Create an agent token** in Keycase (the Keycase you will demo on) just for this
+agent, e.g. named "cloud demo", so you can revoke it without affecting your other
+agents.
+
+**2. Create the service:** in Railway, *New Project* → *Deploy from GitHub repo* →
+this repository.
+
+**3. Set the variables** of the service:
+
+| Variable | Value |
+|----------|-------|
+| `RAILWAY_DOCKERFILE_PATH` | `docker/live-view/Dockerfile` (tells Railway which Dockerfile to build) |
+| `HTTP_URL` | Your Keycase API, e.g. `https://your-company.keycase.app/api` |
+| `AGENT_TOKEN` | The token from step 1 |
+| `AGENT_NAME` | `cloud-demo` (how the agent shows up in Keycase) |
+
+**4. Leave networking off:** do not generate a public domain. Give the service about
+**2 GB of memory**; Chromium needs it.
+
+**5. Deploy.** When the log shows the agent connected, `cloud-demo` is online in
+Keycase's agent list: choose it in the Run dialog and use *Watch live* to show the
+browser.
+
+Good to know:
+
+- **Test data and logins** belong in a Keycase environment (sensitive variables), not
+  in the image or the service variables. The image never contains your `.env`.
+- **Keyword changes** need a new deploy: Railway rebuilds when you push to the
+  branch it watches.
+- **For a smooth demo** on a small cloud machine, set `delay_ms` (500–1000) on the
+  first *Open Browser* step.
+- **Between demos** you can stop the service to save costs; it is back online about a
+  minute after you start it again. Check it is online before a demo.
+- **Shared memory:** cloud platforms do not offer `docker run --shm-size`; the
+  keywords start Chromium with `--disable-dev-shm-usage`, so it runs without it.
+
+On your own server, the equivalent of the steps above is:
+
+```bash
+docker build -f docker/live-view/Dockerfile -t keycase-quickstart-live .
+docker run -d --restart unless-stopped --init --shm-size=1g \
+  -e HTTP_URL=https://your-company.keycase.app/api \
+  -e AGENT_TOKEN=agt_... -e AGENT_NAME=cloud-demo \
+  keycase-quickstart-live
+```
+
 ## Available Keywords
 
 ### Pre-condition Keywords

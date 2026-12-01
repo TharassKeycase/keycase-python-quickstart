@@ -17,6 +17,11 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt \
     && playwright install --with-deps chromium
 
+# The keywords and pages, for running in the cloud. Locally the folder is mounted
+# over /app instead (docker run -v "$PWD":/app), so changes apply without a rebuild.
+# .dockerignore keeps .env, venv and .git out of the image.
+COPY . .
+
 COPY docker/live-view/start.sh /start.sh
 RUN chmod +x /start.sh
 
