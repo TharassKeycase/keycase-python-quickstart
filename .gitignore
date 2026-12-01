@@ -100,3 +100,6 @@ reports/
 
 # Attachments saved by local runs (failure screenshots)
 keycase-results/
+
+# Local Docker agent settings (contain an agent token)
+.env.docker-local

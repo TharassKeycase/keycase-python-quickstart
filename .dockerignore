@@ -1,0 +1,12 @@
+# Not needed in the image (the folder is mounted at run time instead)
+venv/
+.venv/
+.git/
+__pycache__/
+*.pyc
+.env
+reports/
+keycase-results/
+failed_results/
+.DS_Store
+.env.docker-local

@@ -214,6 +214,72 @@ The agent will:
 3. Wait for test execution commands
 4. Execute keywords as requested
 
+## Watching a Run Live (Docker)
+
+Run the agent in a Docker container with its own virtual screen, and watch the
+browser in your web browser while a run executes. The browser opens on the
+container's screen, not on your desktop. Works on macOS (Intel and Apple
+Silicon), Windows and Linux with Docker installed.
+
+**1. Build the image** (once, and again when `requirements.txt` changes):
+
+```bash
+docker build -f docker/live-view/Dockerfile -t keycase-quickstart-live .
+```
+
+**2. Start the agent:**
+
+```bash
+docker run --rm -it --init --shm-size=1g \
+  -p 127.0.0.1:7900:7900 \
+  -v "$PWD":/app \
+  -e AGENT_NAME=docker-live-view \
+  keycase-quickstart-live
+```
+
+- `-v "$PWD":/app` uses this folder as is: keyword changes apply without
+  rebuilding, and your `.env` is read from here (it is never copied into the image)
+- `-e AGENT_NAME=...` shows this agent under its own name in Keycase
+- `-p 127.0.0.1:7900:7900` makes the viewer reachable from your own computer only
+- `--shm-size=1g` gives Chromium enough shared memory
+
+**3. Watch:** open
+[http://localhost:7900/vnc.html?autoconnect=1&resize=scale](http://localhost:7900/vnc.html?autoconnect=1&resize=scale),
+then start a run in Keycase. If another agent with the same token is running on
+your computer, stop it (or choose `docker-live-view` for the run) so the run goes
+to the container.
+
+Options (add as `-e NAME=value` to `docker run`):
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `VNC_INTERACTIVE` | `0` | `1` lets you click and type in the browser (e.g. to debug); view-only otherwise |
+| `SCREEN` | `1920x1080x24` | Size of the virtual screen (matches the browser viewport) |
+| `AGENT_SCRIPT` | `scripts/run_keycase_websocket.py` | Script to start; e.g. `scripts/run_keycase_websocket_with_reload.py` |
+| `KEYCASE_HOST_PORTS` | (none) | Ports of your computer to reach as `localhost` inside the container, e.g. `3000 3001` |
+
+To stop: `Ctrl+C`, or `docker stop` from another terminal if it does not exit.
+
+**Against a Keycase server on your computer** (development): put the settings in a
+separate `.env.docker-local` (ignored by git), so `.env` keeps pointing at your
+hosted Keycase:
+
+```
+HTTP_URL=http://localhost:3000/api
+AGENT_TOKEN=agt_...              # a token from your local Keycase
+AGENT_NAME=docker-live-view-local
+KEYCASE_HOST_PORTS=3000 3001     # web app and websocket server on your computer
+```
+
+```bash
+docker run --rm -it --init --shm-size=1g -p 127.0.0.1:7900:7900 \
+  -v "$PWD":/app --env-file .env.docker-local keycase-quickstart-live
+```
+
+The local web app must hand agents the local websocket address
+(`WS_URL=ws://localhost:3001` in its `.env`). Live view in Keycase needs SDK
+0.2.0b4 or newer.
+
 ## Available Keywords
 
 ### Pre-condition Keywords
