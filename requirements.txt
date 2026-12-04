@@ -1,4 +1,4 @@
-keycase-agent-sdk>=0.2.0b4
+keycase-agent-sdk>=0.2.0b5
 playwright>=1.49,<2
 python-dotenv>=1.0
 watchdog>=4.0

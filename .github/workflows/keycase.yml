@@ -1,0 +1,92 @@
+# Run Keycase tests in GitHub Actions: the job starts this repo's agent itself
+# ("github-ci"), runs a plan on it with the Keycase CLI, and fails when tests fail.
+# Setup: see "Running in CI (GitHub Actions)" in the README.
+name: Keycase tests
+
+on:
+  workflow_dispatch:              # "Run workflow" button in the Actions tab
+    inputs:
+      plan:
+        description: "Plan name or id (default: the KEYCASE_PLAN variable)"
+        required: false
+      environment:
+        description: "Environment name or id (default: the KEYCASE_ENV variable)"
+        required: false
+  push:
+    branches: [main]              # and when keyword code changes
+    paths:
+      - "keywords/**"
+      - "pages/**"
+      - "utils/**"
+      - "requirements.txt"
+      - ".github/workflows/keycase.yml"
+
+concurrency: keycase-github-ci    # one job at a time: they share the agent name
+
+jobs:
+  keycase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # The agent (read by the SDK instead of a .env file)
+      HTTP_URL: ${{ vars.KEYCASE_URL }}/api
+      AGENT_TOKEN: ${{ secrets.KEYCASE_AGENT_TOKEN }}
+      AGENT_NAME: github-ci
+      HEADLESS: "true"            # the runner has no screen
+      # The CLI
+      KEYCASE_URL: ${{ vars.KEYCASE_URL }}
+      KEYCASE_TOKEN: ${{ secrets.KEYCASE_CI_TOKEN }}
+      KEYCASE_PROJECT: ${{ vars.KEYCASE_PROJECT }}
+      PLAN: ${{ inputs.plan || vars.KEYCASE_PLAN }}
+      ENVIRONMENT: ${{ inputs.environment || vars.KEYCASE_ENV }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the settings
+        run: |
+          missing=""
+          for v in KEYCASE_URL KEYCASE_PROJECT PLAN; do [ -z "${!v}" ] && missing="$missing $v"; done
+          [ -z "$AGENT_TOKEN" ] && missing="$missing KEYCASE_AGENT_TOKEN(secret)"
+          [ -z "$KEYCASE_TOKEN" ] && missing="$missing KEYCASE_CI_TOKEN(secret)"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository settings:$missing (Settings > Secrets and variables > Actions; PLAN comes from the KEYCASE_PLAN variable)"
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install the agent
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+
+      - name: Start the agent in the background
+        run: nohup python scripts/run_keycase_websocket.py > agent.log 2>&1 &
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run the Keycase plan on this agent
+        run: |
+          npx --yes @keycase/cli run \
+            --plan "$PLAN" \
+            ${ENVIRONMENT:+--env "$ENVIRONMENT"} \
+            --agent-name github-ci \
+            --wait-for-agent 3m \
+            --junit keycase-results.xml
+
+      - name: Agent log
+        if: always()
+        run: cat agent.log || true
+
+      - name: Test results
+        if: always()
+        uses: mikepenz/action-junit-report@v4
+        with:
+          report_paths: keycase-results.xml
+          require_tests: false

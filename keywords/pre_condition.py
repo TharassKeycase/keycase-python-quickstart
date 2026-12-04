@@ -1,3 +1,4 @@
+import os
 from urllib.parse import urlparse
 from keycase_agent import keyword
 
@@ -68,6 +69,15 @@ def open_login_page(page, base_url: str) -> LoginPage:
     return login_page
 
 MAX_DELAY_MS = 5000
+
+
+def headless_from_env() -> bool:
+    """
+    HEADLESS=true runs the browser without a window, e.g. in CI (GitHub Actions
+    has no screen). Default: a visible browser, so you can watch it locally and in
+    the live-view Docker image.
+    """
+    return os.getenv("HEADLESS", "false").strip().lower() in ("1", "true", "yes")
 MAX_TYPING_DELAY_MS = 100
 
 
@@ -108,7 +118,7 @@ def config_browser(url: str, browser: str = "chromium", delay_ms: int = 0) -> No
         "base_url": url,
         "browser_type": browser,
         "timeout": 30000,
-        "headless": False,
+        "headless": headless_from_env(),
         "slow_mo": delay_ms,
         "typing_delay_ms": min(MAX_TYPING_DELAY_MS, delay_ms // 10),
         "viewport": {"width": 1920, "height": 1080},

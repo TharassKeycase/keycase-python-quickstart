@@ -175,6 +175,9 @@ AGENT_NAME=my-automation-agent        # Unique agent name in your organization
 # AGENT_VERSION=1.0.0
 # AGENT_CAPABILITIES=browser,playwright
 # AGENT_TAGS=automation,testing
+
+# Browser: true = no browser window (CI, servers); default false = visible
+# HEADLESS=false
 ```
 
 > **Note:** The WebSocket URL and Agent ID are now obtained automatically from the authentication response. You only need to provide the `AGENT_TOKEN` from the Keycase platform.
@@ -335,13 +338,54 @@ docker run -d --restart unless-stopped --init --shm-size=1g \
   keycase-quickstart-live
 ```
 
+## Running in CI (GitHub Actions)
+
+`.github/workflows/keycase.yml` runs your Keycase tests in GitHub Actions. The job
+starts this repository's agent itself (as `github-ci`), runs a plan on it with the
+[Keycase CLI](https://www.npmjs.com/package/@keycase/cli), shows the results in
+GitHub and fails when tests fail. No agent has to be running anywhere else: when the
+job ends, the agent stops.
+
+Keycase and the application you test must be reachable from the internet (a
+GitHub runner cannot reach your own computer).
+
+**1. Two tokens in Keycase**
+
+- **Agent token:** *Agents* > *Connect an agent*, name `github-ci`, choose the
+  project, *Create token*. Copy the token (you do not start the agent yourself).
+- **CI token:** in the project, *Executions* > *Pipelines*, a token with *Start
+  runs* and *Read results*.
+
+**2. Repository settings** (*Settings* > *Secrets and variables* > *Actions*)
+
+| Kind | Name | Value |
+|------|------|-------|
+| Secret | `KEYCASE_AGENT_TOKEN` | The agent token |
+| Secret | `KEYCASE_CI_TOKEN` | The CI token |
+| Variable | `KEYCASE_URL` | Your organisation's address, e.g. `https://your-company.keycase.app` (without `/api`) |
+| Variable | `KEYCASE_PROJECT` | The project id (address bar: `/projects/<id>`) |
+| Variable | `KEYCASE_PLAN` | The plan to run: name or id |
+| Variable | `KEYCASE_ENV` | The environment: name or id (optional) |
+
+**3. Run it:** *Actions* > *Keycase tests* > *Run workflow* (you can choose another
+plan or environment there). It also runs when keyword code on `main` changes. While
+it runs, `github-ci` is online in Keycase's agent list and the run shows the GitHub
+build (branch, commit, link).
+
+| Problem | Cause |
+|---------|-------|
+| "Missing repository settings" | A secret or variable from step 2 is not set |
+| No agent available after 3 minutes | The agent did not connect: see the *Agent log* step (address, token, or a token for another project) |
+| Exit code 3, unknown plan or environment | The name does not match exactly; use the id |
+| Agent name refused (409) | Another agent named `github-ci` uses a different token: delete it in Keycase or change `AGENT_NAME` in the workflow |
+
 ## Available Keywords
 
 ### Pre-condition Keywords
 
 | Keyword | Parameters | Description |
 |---------|------------|-------------|
-| `Open Browser` | `url`, `browser`, `delay_ms` | Configure browser and target URL. `delay_ms` (default `0`) slows the run for demos: it pauses before each action and types text visibly; 500–1000 works well |
+| `Open Browser` | `url`, `browser`, `delay_ms` | Configure browser and target URL. `delay_ms` (default `0`) slows the run for demos: it pauses before each action and types text visibly; 500–1000 works well. The browser runs without a window when `HEADLESS=true` is set (CI) |
 | `Log In` | `username`, `password`, `persist`, `strategy` | Login to the application |
 | `Verify Login Fails` | `username`, `password`, `expected_message` | Expect a login to be rejected (wrong credentials or a field rule like minimum length) |
 | `Log Out` | - | Log out of the application |
